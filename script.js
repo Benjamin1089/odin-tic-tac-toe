@@ -10,7 +10,14 @@ function newPlayer (playerName, letter) {
     let name = playerName;
     let side = letter;
     let active = false;
-    return { name, side, active };
+    const toggleActive = function() {
+        if(this.active == false) {
+            this.active = true;
+        } else {
+            this.active = false;
+        }
+    }
+    return { name, side, active, toggleActive };
 }
 
 let gameboard = makeGameboard();
