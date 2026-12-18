@@ -1,6 +1,9 @@
 function makeGameboard () {
     let board = ['','','','','','','','',''];
-    return { board };
+    const updateBoard = function(position, value) {
+        board[position] = value;
+    }
+    return { board, updateBoard };
 }
 
 function newPlayer (playerName, letter) {
