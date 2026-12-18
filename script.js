@@ -21,10 +21,15 @@ function newPlayer (playerName, letter) {
 }
 
 function makeGame(p1Name, p2Name) {
-    gameboard = makeGameboard();
-    player1 = newPlayer(p1Name, 'X');
-    player2 = newPlayer(p2Name, 'O');
-    return { gameboard, player1, player2 };
+    let gameboard = makeGameboard();
+    let player1 = newPlayer(p1Name, 'X');
+    let player2 = newPlayer(p2Name, 'O');
+    player1.toggleActive();
+    const switchTurn = function() {
+        this.player1.toggleActive();
+        this.player2.toggleActive();
+    }
+    return { gameboard, player1, player2, switchTurn };
 }
 
 let game = makeGame('Timmy', 'Josh');
