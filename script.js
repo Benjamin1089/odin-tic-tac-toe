@@ -20,6 +20,11 @@ function newPlayer (playerName, letter) {
     return { name, side, active, toggleActive };
 }
 
-let gameboard = makeGameboard();
-let player1 = newPlayer('Timmy', 'X');
-let player2 = newPlayer('Jimmy', 'O');
+function makeGame(p1Name, p2Name) {
+    gameboard = makeGameboard();
+    player1 = newPlayer(p1Name, 'X');
+    player2 = newPlayer(p2Name, 'O');
+    return { gameboard, player1, player2 };
+}
+
+let game = makeGame('Timmy', 'Josh');
