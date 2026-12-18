@@ -34,7 +34,14 @@ function makeGameboard () {
             return false;
         }
     }
-    return { board, updateBoard, horizontalCheck, verticalCheck, diagonalCheck };
+    const checkFull = function() {
+        if (this.board[0] != '' && this.board[1] != '' && this.board[2] != '' && this.board[3] != '' && this.board[4] != '' && this.board[5] != '' && this.board[6] != '' && this.board[7] != '' && this.board[8] != '') {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return { board, updateBoard, horizontalCheck, verticalCheck, diagonalCheck, checkFull };
 }
 
 function newPlayer (playerName, letter) {
@@ -60,7 +67,18 @@ function makeGame(p1Name, p2Name) {
         this.player1.toggleActive();
         this.player2.toggleActive();
     }
-    return { gameboard, player1, player2, switchTurn };
+    const findWinner = function() {
+        if(this.gameboard.horizontalCheck('X') == true || this.gameboard.verticalCheck('X') == true || this.gameboard.diagonalCheck('X') == true) {
+            return 'X';
+        } else if(this.gameboard.horizontalCheck('O') == true || this.gameboard.verticalCheck('O') == true || this.gameboard.diagonalCheck('O') == true) {
+            return 'O';
+        } else if (this.gameboard.checkFull() == true) {
+            return 'Tie';
+        } else {
+            return 'Continue';
+        }
+    }
+    return { gameboard, player1, player2, switchTurn, findWinner };
 }
 
 let game = makeGame('Timmy', 'Josh');
