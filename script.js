@@ -3,7 +3,38 @@ function makeGameboard () {
     const updateBoard = function(position, value) {
         board[position] = value;
     }
-    return { board, updateBoard };
+    const horizontalCheck = function(player) {
+        if(this.board[0] == player && this.board[1] == player && this.board[2] == player) {
+            return true;
+        } else if(this.board[3] == player && this.board[4] == player && this.board[5] == player) {
+            return true;
+        } else if(this.board[6] == player && this.board[7] == player && this.board[8] == player) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    const verticalCheck = function(player) {
+        if(this.board[0] == player && this.board[3] == player && this.board[6] == player) {
+            return true;
+        } else if(this.board[1] == player && this.board[4] == player && this.board[7] == player) {
+            return true;
+        } else if(this.board[2] == player && this.board[5] == player && this.board[8] == player) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    const diagonalCheck = function(player) {
+        if(this.board[0] == player && this.board[4] == player && this.board[8] == player) {
+            return true;
+        } else if(this.board[2] == player && this.board[4] == player && this.board[6] == player) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return { board, updateBoard, horizontalCheck, verticalCheck, diagonalCheck };
 }
 
 function newPlayer (playerName, letter) {
