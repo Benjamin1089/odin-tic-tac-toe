@@ -78,7 +78,26 @@ function makeGame(p1Name, p2Name) {
             return 'Continue';
         }
     }
-    return { gameboard, player1, player2, switchTurn, findWinner };
+    const takeTurn = function(position) {
+        if (this.player1.active == true) {
+            this.gameboard.updateBoard(position, 'X');
+        } else if (this.player2.active == true) {
+            this.gameboard.updateBoard(position, 'O');
+        }
+        let winner = this.findWinner()
+        if (winner == 'X' || winner == 'O') {
+            this.player1.active = false;
+            this.player2.active = false;
+            console.log(winner + ' wins!');
+        } else if (winner == 'Tie') {
+            this.player1.active = false;
+            this.player2.active = false;
+            console.log("It's a tie!");
+        } else {
+            this.switchTurn();
+        }
+    }
+    return { gameboard, player1, player2, switchTurn, findWinner, takeTurn };
 }
 
 let game = makeGame('Timmy', 'Josh');
