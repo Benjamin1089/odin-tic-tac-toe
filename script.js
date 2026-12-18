@@ -85,10 +85,14 @@ function makeGame(p1Name, p2Name) {
             this.gameboard.updateBoard(position, 'O');
         }
         let winner = this.findWinner()
-        if (winner == 'X' || winner == 'O') {
+        if (winner == 'X') {
             this.player1.active = false;
             this.player2.active = false;
-            console.log(winner + ' wins!');
+            console.log(this.player1 + ' wins!');
+        } else if(winner == 'O') {
+            this.player1.active = false;
+            this.player2.active = false;
+            console.log(this.player2 + ' wins!');
         } else if (winner == 'Tie') {
             this.player1.active = false;
             this.player2.active = false;
