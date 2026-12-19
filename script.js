@@ -131,12 +131,12 @@ function makeGameStartButton() {
     const startButton = document.querySelector('.start');
     startButton.addEventListener("click", function() {
         event.preventDefault();
-        const input1 = document.querySelector("#p1Input");
-        const input2 = document.querySelector("#p2Input");
-        let p1 = input1.textContent;
-        input1.textContent = '';
-        let p2 = input2.textContent;
-        input2.textContent = '';
+        let input1 = document.querySelector("#p1Input");
+        let input2 = document.querySelector("#p2Input");
+        let p1 = input1.value;
+        input1.value = '';
+        let p2 = input2.value;
+        input2.value = '';
         game = makeGame(p1, p2);
     });
 }
