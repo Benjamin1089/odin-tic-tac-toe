@@ -131,7 +131,12 @@ function makeTileButtons() {
     let tiles = Array.from(document.querySelectorAll('.gamegrid > div'));
     for (let i=0; i<tiles.length; i++) {
         tiles[i].addEventListener("click", function() {
-            game.takeTurn(i);
+            if  (tiles[i].classList.contains('captured') == false) {
+                game.takeTurn(i);
+            } else {
+                document.querySelector("h1").textContent = `You cannot take another player's tile!`;
+            }
+                
         });
     }
 }
