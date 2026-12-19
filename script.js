@@ -53,7 +53,7 @@ function makeGameboard () {
             return false;
         }
     }
-    return { board, updateBoard, horizontalCheck, verticalCheck, diagonalCheck, checkFull };
+    return { board, updateBoard, visualizeBoard, horizontalCheck, verticalCheck, diagonalCheck, checkFull };
 }
 
 function newPlayer (playerName, letter) {
@@ -96,6 +96,7 @@ function makeGame(p1Name, p2Name) {
         } else if (this.player2.active == true) {
             this.gameboard.updateBoard(position, 'O');
         }
+        this.gameboard.visualizeBoard();
         let winner = this.findWinner()
         if (winner == 'X') {
             this.player1.active = false;
