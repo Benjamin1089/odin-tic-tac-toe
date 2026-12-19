@@ -101,11 +101,11 @@ function makeGame(p1Name, p2Name) {
         if (winner == 'X') {
             this.player1.active = false;
             this.player2.active = false;
-            console.log(this.player1 + ' wins!');
+            console.log(this.player1.name + ' wins!');
         } else if(winner == 'O') {
             this.player1.active = false;
             this.player2.active = false;
-            console.log(this.player2 + ' wins!');
+            console.log(this.player2.name + ' wins!');
         } else if (winner == 'Tie') {
             this.player1.active = false;
             this.player2.active = false;

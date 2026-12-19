@@ -1,3 +1,9 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .gamegrid {
     --cell-size: clamp(128px, calc(100vh/6), calc(100vh/3));
     display: grid;
