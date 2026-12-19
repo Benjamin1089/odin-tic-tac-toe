@@ -8,10 +8,14 @@ function makeGameboard () {
         for (let i=0; i<9; i++) {
             tiles[i].textContent = board[i];
             if (board[i] != '') {
-                tiles[i].classList.add('captured')
+                tiles[i].classList.add('captured');
+            } else {
+                tiles[i].classList.remove('captured');
             }
             if (board[i] == 'X') {
                 tiles[i].classList.add('x');
+            } else {
+                tiles[i].classList.remove('x');
             }
         }
     }
