@@ -1,5 +1,6 @@
 body {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
@@ -29,4 +30,18 @@ body {
 
 .x {
     color: red;
+}
+
+.startGame {
+    margin: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.startGame > * {
+    margin-bottom: 16px;
+}
+
+.start {
+    background-color: lime;
 }
