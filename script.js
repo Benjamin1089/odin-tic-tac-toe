@@ -79,6 +79,11 @@ function makeGame(p1Name, p2Name) {
     const switchTurn = function() {
         this.player1.toggleActive();
         this.player2.toggleActive();
+        if (this.player1.active == true) {
+            document.querySelector("h1").textContent = `${this.player1.name}'s turn.`;
+        } else {
+            document.querySelector("h1").textContent = `${this.player2.name}'s turn.`;
+        }
     }
     const findWinner = function() {
         if(this.gameboard.horizontalCheck('X') == true || this.gameboard.verticalCheck('X') == true || this.gameboard.diagonalCheck('X') == true) {
@@ -98,19 +103,19 @@ function makeGame(p1Name, p2Name) {
             this.gameboard.updateBoard(position, 'O');
         }
         this.gameboard.visualizeBoard();
-        let winner = this.findWinner()
+        let winner = this.findWinner();
         if (winner == 'X') {
             this.player1.active = false;
             this.player2.active = false;
-            console.log(this.player1.name + ' wins!');
+            document.querySelector("h1").textContent = (this.player1.name + ' wins!');
         } else if(winner == 'O') {
             this.player1.active = false;
             this.player2.active = false;
-            console.log(this.player2.name + ' wins!');
+            document.querySelector("h1").textContent = (this.player2.name + ' wins!');
         } else if (winner == 'Tie') {
             this.player1.active = false;
             this.player2.active = false;
-            console.log("It's a tie!");
+            document.querySelector("h1").textContent = ("It's a tie!");
         } else {
             this.switchTurn();
         }
@@ -138,6 +143,7 @@ function makeGameStartButton() {
         let p2 = input2.value;
         input2.value = '';
         game = makeGame(p1, p2);
+        document.querySelector("h1").textContent = `Game Started! ${p1}'s turn.`
     });
 }
 
