@@ -3,6 +3,18 @@ function makeGameboard () {
     const updateBoard = function(position, value) {
         board[position] = value;
     }
+    const visualizeBoard = function() {
+        let tiles = Array.from(document.querySelectorAll(".gamegrid > div"));
+        for (let i=0; i<9; i++) {
+            tiles[i].textContent = board[i];
+            if (board[i] != '') {
+                tiles[i].classList.add('captured')
+            }
+            if (board[i] == 'X') {
+                tiles[i].classList.add('x');
+            }
+        }
+    }
     const horizontalCheck = function(player) {
         if(this.board[0] == player && this.board[1] == player && this.board[2] == player) {
             return true;
@@ -104,4 +116,14 @@ function makeGame(p1Name, p2Name) {
     return { gameboard, player1, player2, switchTurn, findWinner, takeTurn };
 }
 
+function makeTileButtons() {
+    let tiles = Array.from(document.querySelectorAll('.gamegrid > div'));
+    for (let i=0; i<tiles.length; i++) {
+        tiles[i].addEventListener("click", function() {
+            game.takeTurn(i);
+        });
+    }
+}
+
 let game = makeGame('Timmy', 'Josh');
+makeTileButtons();

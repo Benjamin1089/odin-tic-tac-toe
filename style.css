@@ -16,3 +16,11 @@
     align-items: center;
     padding: 64px;
 }
+
+.captured {
+    font-size: 950%;
+}
+
+.x {
+    color: red;
+}
