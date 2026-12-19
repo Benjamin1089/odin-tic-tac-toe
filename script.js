@@ -72,6 +72,7 @@ function newPlayer (playerName, letter) {
 
 function makeGame(p1Name, p2Name) {
     let gameboard = makeGameboard();
+    gameboard.visualizeBoard();
     let player1 = newPlayer(p1Name, 'X');
     let player2 = newPlayer(p2Name, 'O');
     player1.toggleActive();
@@ -126,5 +127,20 @@ function makeTileButtons() {
     }
 }
 
-let game = makeGame('Timmy', 'Josh');
+function makeGameStartButton() {
+    const startButton = document.querySelector('.start');
+    startButton.addEventListener("click", function() {
+        event.preventDefault();
+        const input1 = document.querySelector("#p1Input");
+        const input2 = document.querySelector("#p2Input");
+        let p1 = input1.textContent;
+        input1.textContent = '';
+        let p2 = input2.textContent;
+        input2.textContent = '';
+        game = makeGame(p1, p2);
+    });
+}
+
+let game;
+makeGameStartButton();
 makeTileButtons();
